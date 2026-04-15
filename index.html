@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>海底世界 - 奇妙的动物活动方法 | 三年级语文公开课</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Comic Neue', 'Poppins', 'Comic Neue', 'Chalkboard SE', 'Comic Sans MS', 'cursive', sans-serif;
+            background: linear-gradient(145deg, #b3e5fc 0%, #4fc3f7 30%, #0288d1 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 海洋波浪装饰 */
+        body::before {
+            content: '';
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: repeating-linear-gradient( transparent 0px, transparent 28px, rgba(255,255,240,0.25) 28px, rgba(255,248,205,0.3) 40px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 气泡动画 */
+        .bubble {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp 8s infinite ease-in;
+            box-shadow: inset 0 0 8px rgba(255,255,240,0.8);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.3);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-20vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* 页眉区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(6px);
+            border-radius: 60px;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 12px 25px rgba(0, 30, 50, 0.2);
+            border: 1px solid rgba(255,255,245,0.6);
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            color: #fff5e0;
+            text-shadow: 4px 4px 0 #01579b;
+            letter-spacing: 2px;
+            word-break: keep-all;
+        }
+
+        .header p {
+            font-size: 1.25rem;
+            color: #eef5ff;
+            background: #0277bd80;
+            display: inline-block;
+            padding: 0.3rem 1.8rem;
+            border-radius: 40px;
+            margin-top: 12px;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 卡片网格 - 一行两个 (两列布局) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 响应式：在平板和手机小屏幕下自动变为单列 */
+        @media (max-width: 760px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            body {
+                padding: 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* 动物卡片 */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(3px);
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0, 20, 40, 0.4);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255, 255, 240, 0.8);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 36px -12px rgba(0, 0, 0, 0.35);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        /* 动物名称标识 */
+        .animal-name {
+            background: #0277bd;
+            color: white;
+            padding: 0.8rem 1.2rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 3px solid #ffd966;
+        }
+
+        .animal-name span {
+            font-size: 2rem;
+        }
+
+        /* 媒体区域 (视频/图片) 基础 */
+        .media-area {
+            background: #d9eef7;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 220px;
+            border-bottom: 2px dashed #4fc3f7;
+        }
+
+        /* 普通视频、单张图片样式 */
+        video, .single-img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 1.2rem;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            background-color: #e1f5fe;
+        }
+
+        video:hover, .single-img:hover {
+            transform: scale(1.01);
+        }
+
+        /* B站iframe 嵌入视频样式 — 美观统一 */
+        .media-area iframe {
+            width: 100%;
+            height: 200px;
+            border-radius: 1.2rem;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            border: 0;
+            display: block;
+            background-color: #012b44;
+        }
+
+        /* 滑动图片容器 (横向滚动) */
+        .image-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            scrollbar-width: thin;
+            scrollbar-color: #0288d1 #cae9ff;
+            border-radius: 1rem;
+        }
+
+        .image-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+        .image-slider::-webkit-scrollbar-track {
+            background: #cae9ff;
+            border-radius: 10px;
+        }
+        .image-slider::-webkit-scrollbar-thumb {
+            background: #0288d1;
+            border-radius: 10px;
+        }
+
+        .slide-item {
+            flex: 0 0 auto;
+            width: 85%;
+            scroll-snap-align: center;
+            background: #ffffffcc;
+            border-radius: 1.2rem;
+            padding: 0.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .slide-item img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 1rem;
+            background: #e1f5fe;
+            display: block;
+        }
+
+        .slide-caption {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #01579b;
+            margin-top: 6px;
+            background: #fff3e0;
+            border-radius: 20px;
+            display: inline-block;
+            width: 100%;
+            padding: 2px 0;
+        }
+
+        /* 文字描述卡片内容 */
+        .description {
+            padding: 1.4rem 1.2rem;
+            background: #fefef7;
+            flex-grow: 1;
+        }
+
+        .description p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #01579b;
+            background: #e1f5fe70;
+            padding: 0.8rem;
+            border-radius: 1.2rem;
+            font-weight: 500;
+            border-left: 6px solid #00acc1;
+        }
+
+        /* 趣味小百科（扩展知识） */
+        .fun-fact {
+            background: #fff7e0;
+            margin: 0 1rem 1rem 1rem;
+            padding: 0.7rem;
+            border-radius: 1.5rem;
+            font-size: 0.9rem;
+            color: #00695c;
+            text-align: center;
+            border: 1px solid #ffb74d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .fun-fact:hover {
+            background: #ffefb9;
+        }
+
+        .fun-fact i {
+            font-size: 1.2rem;
+        }
+
+        /* 底部说明 */
+        .footer {
+            text-align: center;
+            background: rgba(2, 119, 189, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 1rem;
+            margin-top: 2rem;
+            color: #f0f9ff;
+            font-size: 0.85rem;
+            border: 1px solid #ade8ff;
+        }
+
+        .footer a {
+            color: #ffecb3;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* 小屏优化动物名称字体和iframe高度 */
+        @media (max-width: 560px) {
+            .animal-name {
+                font-size: 1.4rem;
+            }
+            .description p {
+                font-size: 1rem;
+            }
+            .slide-item {
+                width: 90%;
+            }
+            .media-area iframe {
+                height: 170px;
+            }
+        }
+        /* 桌面优化一点 */
+        @media (min-width: 1024px) {
+            .media-area iframe {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 动态生成气泡背景 -->
+<div id="bubble-container"></div>
+
+<div class="container">
+    <div class="header">
+        <h1>🐠 海底世界 · 动物活动方法 🐙</h1>
+        <p>✨ 点击视频/图片，探索神奇的海洋运动奥秘 ✨</p>
+    </div>
+
+    <div class="grid">
+        <!-- 1. 海参卡片：嵌入B站视频（用户提供的海参视频） -->
+        <div class="card">
+            <div class="animal-name">
+                <span>🐟</span> 海参 <span>⭐</span>
+            </div>
+            <div class="media-area">
+                <iframe 
+                    src="https://player.bilibili.com/player.html?bvid=BV1S6QuBqEjo&page=1&high_quality=1&danmaku=0&autoplay=0" 
+                    scrolling="no" 
+                    border="0" 
+                    frameborder="no" 
+                    framespacing="0" 
+                    allowfullscreen="true" 
+                    title="海参缓慢蠕动视频 | 海底世界公开课"
+                    loading="lazy">
+                </iframe>
+            </div>
+            <div class="description">
+                <p>🐚 海参靠肌肉伸缩爬行，每个小时只能前进四米。</p>
+            </div>
+            <div class="fun-fact">
+                <i>🧠</i> 小拓展：海参的管足像小吸盘，一伸一缩慢慢蠕动，是海底“慢跑冠军”！
+            </div>
+        </div>
+
+        <!-- 2. 像梭子一样的鱼卡片 (图片滑动两张) - 图片已替换为用户提供的在线地址 -->
+        <div class="card">
+            <div class="animal-name">
+                <span>⚡</span> 像梭子一样的鱼 <span>🚀</span>
+            </div>
+            <div class="media-area">
+                <div class="image-slider">
+                    <div class="slide-item">
+                        <img src="https://s41.ax1x.com/2026/04/14/perVmFI.png" 
+                             alt="织布用的梭子 - 外形像梭子" 
+                             title="这是织布梭子，像梭子一样的鱼身体形状和它很像！">
+                        <div class="slide-caption">📌 织布梭子（形状参考）</div>
+                    </div>
+                    <div class="slide-item">
+                        <img src="https://s41.ax1x.com/2026/04/14/perVVwd.jpg" 
+                             alt="像梭子一样的鱼 (Great barracuda) 流线型身体" 
+                             title="像梭子一样的鱼身体修长，游速极快！">
+                        <div class="slide-caption">🐟 像梭子一样的鱼（真实照片）</div>
+                    </div>
+                </div>
+            </div>
+            <div class="description">
+                <p>🐟 有一种鱼身体像梭子，每小时可以游几十千米，攻击其他动物的时候，比普通的火车还快。</p>
+            </div>
+            <div class="fun-fact">
+                <i>📌</i> 知识链接：梭子是织布工具，这种鱼外形像梭子，冲刺速度堪比汽车！左右滑动图片查看更多👉
+            </div>
+        </div>
+
+        <!-- 3. 乌贼 & 章鱼卡片：嵌入B站视频（用户提供的乌贼章鱼视频） -->
+        <div class="card">
+            <div class="animal-name">
+                <span>🐙</span> 乌贼 & 章鱼 <span>💨</span>
+            </div>
+            <div class="media-area">
+                <iframe 
+                    src="https://player.bilibili.com/player.html?bvid=BV1u6QuBBEQA&page=1&high_quality=1&danmaku=0&autoplay=0" 
+                    scrolling="no" 
+                    border="0" 
+                    frameborder="no" 
+                    framespacing="0" 
+                    allowfullscreen="true" 
+                    title="乌贼章鱼喷水反推后退视频 | 海洋运动"
+                    loading="lazy">
+                </iframe>
+            </div>
+            <div class="description">
+                <p>💧 乌贼和章鱼能突然向前方喷水，利用水的反推力迅速后退。</p>
+            </div>
+            <div class="fun-fact">
+                <i>🌊</i> 神奇喷射：乌贼把水吸入身体再猛力喷出，像火箭一样倒退前进，章鱼也是喷射高手！
+            </div>
+        </div>
+
+        <!-- 4. 有些贝类卡片 (图片: 巴在轮船底下的贝类) - 图片已替换为用户提供的在线地址 -->
+        <div class="card">
+            <div class="animal-name">
+                <span>🐚</span> 有些贝类 <span>🚢</span>
+            </div>
+            <div class="media-area">
+                <img class="single-img" src="https://s41.ax1x.com/2026/04/14/perVZTA.jpg" 
+                     alt="贝类巴在轮船底部，进行免费长途旅行" 
+                     title="藤壶等贝类牢牢附着在船底，跟随轮船环游世界">
+            </div>
+            <div class="description">
+                <p>🚢 有些贝类自己不动，却能巴在轮船底下作免费的长途旅行。</p>
+            </div>
+            <div class="fun-fact">
+                <i>🎒</i> 搭便车大师：像藤壶、牡蛎等贝类分泌强力黏液，粘在船底或者鲸鱼身上，环游各大洋！
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        🌊 海洋探秘课堂 | 资料结合课本与真实动物行为，视频来自B站公开资源，图片来自用户提供的图床链接，仅用于教学扩展。
+    </div>
+</div>
+
+<script>
+    // 动态生成气泡，增加海洋沉浸感
+    (function createBubbles() {
+        const bubbleContainer = document.getElementById('bubble-container');
+        if (!bubbleContainer) return;
+        const bubbleCount = 35;
+        for (let i = 0; i < bubbleCount; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            const size = Math.random() * 45 + 12;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDuration = Math.random() * 8 + 6 + 's';
+            bubble.style.animationDelay = Math.random() * 12 + 's';
+            bubble.style.opacity = Math.random() * 0.5 + 0.2;
+            bubbleContainer.appendChild(bubble);
+        }
+    })();
+
+    // 移动端触摸反馈
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('touchstart', function() {
+            this.style.transform = 'scale(0.99)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+    });
+
+    console.log('🐳 欢迎来到海底世界！所有图片均使用您自己找到的图床链接，联网即可观看。');
+
+    // 趣味小百科点击展示更多知识（toast消息）
+    const facts = document.querySelectorAll('.fun-fact');
+    facts.forEach(fact => {
+        fact.style.cursor = 'pointer';
+        fact.addEventListener('click', (e) => {
+            e.stopPropagation();
+            let moreText = '';
+            const parentCard = fact.closest('.card');
+            const animalNameDiv = parentCard?.querySelector('.animal-name')?.innerText;
+            if (animalNameDiv?.includes('海参')) {
+                moreText = '🌟 海参移动时，身体肌肉波浪式收缩，虽然很慢，但能悄悄躲避天敌！视频中海参蠕动清晰可见～';
+            } else if (animalNameDiv?.includes('梭子')) {
+                moreText = '🚀 像梭子一样的鱼，身体像一枚火箭，流线外形让它在水中高速冲刺，瞬间捕捉猎物。向左滑动图片还可以看到织布梭子，对比外形哦！';
+            } else if (animalNameDiv?.includes('乌贼') || animalNameDiv?.includes('章鱼')) {
+                moreText = '💨 乌贼通过漏斗体喷水产生强大反冲力，最快速度可达每秒15米，章鱼也有类似绝技！视频中展示了精彩瞬间。';
+            } else if (animalNameDiv?.includes('有些贝类') || animalNameDiv?.includes('贝类')) {
+                moreText = '🛳️ 藤壶、贻贝等会分泌强力“胶水”，牢牢固定在船底，免费周游世界，一待就是几个月！';
+            } else {
+                moreText = '🐠 点击视频/图片，观察更多动物行为奥秘吧！';
+            }
+            const toast = document.createElement('div');
+            toast.innerText = moreText;
+            toast.style.position = 'fixed';
+            toast.style.bottom = '20px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = '#01579b';
+            toast.style.color = '#fff9c4';
+            toast.style.padding = '10px 18px';
+            toast.style.borderRadius = '40px';
+            toast.style.fontSize = '1rem';
+            toast.style.fontWeight = 'bold';
+            toast.style.zIndex = '999';
+            toast.style.boxShadow = '0 6px 16px rgba(0,0,0,0.2)';
+            toast.style.backdropFilter = 'blur(8px)';
+            toast.style.border = '1px solid #81d4fa';
+            toast.style.fontFamily = 'inherit';
+            toast.style.maxWidth = '85%';
+            toast.style.textAlign = 'center';
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 500);
+            }, 2800);
+        });
+    });
+    
+    // 为iframe添加加载失败友好提示（非必须，但提升健壮性）
+    const iframes = document.querySelectorAll('.media-area iframe');
+    iframes.forEach(iframe => {
+        iframe.addEventListener('error', () => {
+            console.warn('B站视频加载可能受到网络限制，请检查网络或刷新重试。');
+            if (!iframe.parentNode.querySelector('.bilibili-tip')) {
+                const tipSpan = document.createElement('div');
+                tipSpan.className = 'bilibili-tip';
+                tipSpan.style.fontSize = '0.7rem';
+                tipSpan.style.marginTop = '8px';
+                tipSpan.style.color = '#b91c1c';
+                tipSpan.style.backgroundColor = '#fff0e0';
+                tipSpan.style.padding = '4px 8px';
+                tipSpan.style.borderRadius = '20px';
+                tipSpan.style.textAlign = 'center';
+                tipSpan.innerText = '🔔 视频加载失败？可点击刷新页面或检查网络后重试。';
+                iframe.parentNode.appendChild(tipSpan);
+                setTimeout(() => tipSpan.remove(), 4000);
+            }
+        });
+    });
+</script>
+</body>
+</html>
